@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Siddharth Sivaraman — Senior Software Engineer & Game Developer with 10+ years of experience." />
+  <title>Siddharth Sivaraman — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind config must come before the CDN script -->
+  <script>
+    window.tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              navy: { DEFAULT: '#0f172a', card: '#1e293b', border: '#334155' },
+              accent: { DEFAULT: '#6366f1', light: '#818cf8', sky: '#38bdf8' },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base */
+    body { background-color: #0f172a; color: #e2e8f0; }
+
+    /* Gradient headline animation */
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8, #38bdf8, #6366f1, #a78bfa);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hero radial glow */
+    .hero-glow {
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99,102,241,0.15) 0%, transparent 70%);
+    }
+
+    /* Scroll-reveal: elements start hidden, JS adds the visible class */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Timeline line */
+    .timeline-line {
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #6366f1, #38bdf8, transparent);
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: #818cf8;
+      border-bottom: 2px solid #6366f1;
+      padding-bottom: 2px;
+    }
+
+    /* Smooth scroll fallback */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-navy-border/40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo / monogram -->
+        <a href="#hero" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white font-heading font-bold text-sm group-hover:bg-accent-light transition-colors">SS</span>
+          <span class="hidden sm:block font-heading font-semibold text-slate-100 text-sm">Siddharth Sivaraman</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#about"      class="nav-link text-sm text-slate-300 hover:text-accent-light transition-colors pb-0.5">About</a>
+          <a href="#experience" class="nav-link text-sm text-slate-300 hover:text-accent-light transition-colors pb-0.5">Experience</a>
+          <a href="#projects"   class="nav-link text-sm text-slate-300 hover:text-accent-light transition-colors pb-0.5">Projects</a>
+          <a href="#skills"     class="nav-link text-sm text-slate-300 hover:text-accent-light transition-colors pb-0.5">Skills</a>
+          <a href="#contact"    class="nav-link text-sm bg-accent hover:bg-accent-light text-white px-4 py-1.5 rounded-full transition-colors">Contact</a>
+        </nav>
+
+        <!-- Hamburger (mobile) -->
+        <button id="menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg id="icon-open"  class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-navy-border/40 bg-slate-900/95 backdrop-blur-md">
+      <nav class="flex flex-col px-4 py-3 gap-1">
+        <a href="#about"      class="nav-link mobile-nav-link text-sm text-slate-300 hover:text-accent-light py-2 px-3 rounded-md hover:bg-slate-800 transition-colors">About</a>
+        <a href="#experience" class="nav-link mobile-nav-link text-sm text-slate-300 hover:text-accent-light py-2 px-3 rounded-md hover:bg-slate-800 transition-colors">Experience</a>
+        <a href="#projects"   class="nav-link mobile-nav-link text-sm text-slate-300 hover:text-accent-light py-2 px-3 rounded-md hover:bg-slate-800 transition-colors">Projects</a>
+        <a href="#skills"     class="nav-link mobile-nav-link text-sm text-slate-300 hover:text-accent-light py-2 px-3 rounded-md hover:bg-slate-800 transition-colors">Skills</a>
+        <a href="#contact"    class="nav-link mobile-nav-link text-sm text-slate-300 hover:text-accent-light py-2 px-3 rounded-md hover:bg-slate-800 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-glow">
+      <!-- Decorative grid -->
+      <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(99,102,241,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.4) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <p class="text-accent-sky text-sm font-medium tracking-widest uppercase mb-4 reveal">Welcome to my portfolio</p>
+
+        <h1 class="font-heading font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-tight mb-4 reveal gradient-text">
+          Siddharth Sivaraman
+        </h1>
+
+        <p class="font-heading text-xl sm:text-2xl text-slate-200 font-medium mb-4 reveal">
+          Senior Software Engineer &amp; Game Developer
+        </p>
+
+        <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto mb-10 reveal">
+          10+ years building high-performance software, games, and apps
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+          <a href="#projects"
+             class="px-7 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5">
+            View Projects
+          </a>
+          <a href="#contact"
+             class="px-7 py-3 border border-accent text-accent hover:text-white hover:bg-accent font-medium rounded-full transition-all duration-200 hover:-translate-y-0.5">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 animate-bounce">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════════ -->
+    <section id="about" class="py-24 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-12 text-center reveal">
+          About <span class="gradient-text">Me</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Bio -->
+          <div class="reveal">
+            <p class="text-slate-300 leading-relaxed mb-5">
+              I'm a senior software engineer and indie game developer with over a decade of experience shipping products used by millions. My career spans mobile gaming, educational platforms, and indie game development — always with a focus on clean architecture, performance, and delightful user experiences.
+            </p>
+            <p class="text-slate-300 leading-relaxed mb-5">
+              I co-founded <span class="text-accent-light font-medium">Dastan Games</span>, where we won the National Game Development Championship India 2015 and were finalists at Indie Prize USA 2016. As a solo indie developer, I shipped four games in a single year — one of which was featured by Apple as <span class="text-accent-sky font-medium">"Games We Love"</span> on the UK App Store.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              Most recently at <span class="text-accent-light font-medium">Play Games 24x7</span>, I led engineering on RummyCircle's mobile platform — working across Unity and React Native to serve millions of daily users.
+            </p>
+
+            <!-- Awards -->
+            <div class="mt-6 flex flex-wrap gap-3">
+              <span class="flex items-center gap-1.5 text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 px-3 py-1.5 rounded-full font-medium">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                NGDC India 2015
+              </span>
+              <span class="flex items-center gap-1.5 text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 px-3 py-1.5 rounded-full font-medium">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Indie Prize USA 2016 Finalist
+              </span>
+              <span class="flex items-center gap-1.5 text-xs bg-sky-500/10 border border-sky-500/30 text-sky-300 px-3 py-1.5 rounded-full font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                Apple "Games We Love" UK 2020
+              </span>
+            </div>
+          </div>
+
+          <!-- Education + Languages -->
+          <div class="space-y-5 reveal">
+            <!-- Education card -->
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.083 12.083 0 0121 19.5H3a12.083 12.083 0 012.84-8.922L12 14z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-semibold text-slate-100 text-lg">BITS Pilani, Goa Campus</h3>
+                  <p class="text-accent-sky text-sm mt-0.5">B.E. (Hons) Electronics &amp; Instrumentation</p>
+                  <p class="text-slate-500 text-sm mt-1">2006 – 2010</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Languages card -->
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-semibold text-slate-100 text-lg mb-3">Languages</h3>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-slate-700/60 text-slate-200 px-3 py-1 rounded-full">🇬🇧 English</span>
+                    <span class="text-xs bg-slate-700/60 text-slate-200 px-3 py-1 rounded-full">🇯🇵 Japanese</span>
+                    <span class="text-xs bg-slate-700/60 text-slate-200 px-3 py-1 rounded-full">🇮🇳 Hindi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick stats -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50 text-center">
+                <p class="font-heading font-bold text-2xl text-accent-light">10+</p>
+                <p class="text-slate-400 text-xs mt-1">Years Exp.</p>
+              </div>
+              <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50 text-center">
+                <p class="font-heading font-bold text-2xl text-accent-sky">6+</p>
+                <p class="text-slate-400 text-xs mt-1">Shipped Games</p>
+              </div>
+              <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50 text-center">
+                <p class="font-heading font-bold text-2xl text-accent-light">M+</p>
+                <p class="text-slate-400 text-xs mt-1">Users Reached</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         EXPERIENCE
+    ═══════════════════════════════════════ -->
+    <section id="experience" class="py-24 px-4 bg-slate-900/40">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-12 text-center reveal">
+          Work <span class="gradient-text">Experience</span>
+        </h2>
+
+        <div class="relative pl-10">
+          <div class="timeline-line"></div>
+
+          <!-- Entry 1: Play Games 24x7 -->
+          <div class="relative mb-12 reveal">
+            <div class="absolute -left-10 top-1.5 w-8 h-8 rounded-full bg-accent border-2 border-navy flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-accent-light"></div>
+            </div>
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/40 transition-colors">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-heading font-bold text-xl text-slate-100">Play Games 24x7</h3>
+                  <p class="text-accent-light font-medium text-sm mt-0.5">SDE-3 / Senior Software Engineer</p>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full whitespace-nowrap">Feb 2023 – May 2025</span>
+              </div>
+              <ul class="text-slate-300 text-sm space-y-2 list-none">
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Led mobile engineering for <strong class="text-slate-100">RummyCircle</strong>, one of India's largest card gaming platforms serving millions of users</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Spearheaded migration from Unity to React Native, significantly improving UI development velocity</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Optimised rendering pipelines and reduced load times, directly improving player retention metrics</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">React Native</span><span class="tech-chip">TypeScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry 2: Learning Yogi -->
+          <div class="relative mb-12 reveal">
+            <div class="absolute -left-10 top-1.5 w-8 h-8 rounded-full bg-slate-700 border-2 border-navy flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-slate-400"></div>
+            </div>
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/40 transition-colors">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-heading font-bold text-xl text-slate-100">Learning Yogi</h3>
+                  <p class="text-accent-light font-medium text-sm mt-0.5">Senior Unity Developer</p>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full whitespace-nowrap">Jan 2021 – Jan 2023</span>
+              </div>
+              <ul class="text-slate-300 text-sm space-y-2">
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Core developer on <strong class="text-slate-100">Atlas Mission</strong>, an immersive educational platform for children</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Built internal tooling and workflow automation that accelerated content production pipeline</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Designed reusable component architecture enabling the team to ship features faster</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">Education Tech</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry 3: Solo Indie Developer -->
+          <div class="relative mb-12 reveal">
+            <div class="absolute -left-10 top-1.5 w-8 h-8 rounded-full bg-slate-700 border-2 border-navy flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-slate-400"></div>
+            </div>
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/40 transition-colors">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-heading font-bold text-xl text-slate-100">Solo Indie Developer</h3>
+                  <p class="text-accent-light font-medium text-sm mt-0.5">Founder / Independent Developer</p>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full whitespace-nowrap">Jan 2020 – Dec 2020</span>
+              </div>
+              <ul class="text-slate-300 text-sm space-y-2">
+                <li class="flex gap-2">
+                  <span class="text-accent mt-0.5">▸</span>
+                  <span>Shipped four complete games in one year: <strong class="text-slate-100">Senna and the Forest</strong>, Kili's Treasure, Timpu's Treasure, Nine Lives</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-accent mt-0.5">▸</span>
+                  <span><em>Senna and the Forest</em> featured by Apple as <strong class="text-sky-300">"Games We Love"</strong> on the UK iOS App Store (September 2020)</span>
+                </li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">iOS</span><span class="tech-chip">PC</span>
+                <span class="flex items-center gap-1 text-xs bg-sky-500/10 border border-sky-500/30 text-sky-300 px-2.5 py-1 rounded-full">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  Apple Featured
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entry 4: Dastan Games -->
+          <div class="relative reveal">
+            <div class="absolute -left-10 top-1.5 w-8 h-8 rounded-full bg-slate-700 border-2 border-navy flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-slate-400"></div>
+            </div>
+            <div class="bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/40 transition-colors">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-heading font-bold text-xl text-slate-100">Dastan Games</h3>
+                  <p class="text-accent-light font-medium text-sm mt-0.5">Co-founder &amp; Lead Developer</p>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full whitespace-nowrap">Jan 2015 – Dec 2019</span>
+              </div>
+              <ul class="text-slate-300 text-sm space-y-2">
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Co-founded the studio and built <strong class="text-slate-100">The Light Inside Us</strong>, a narrative puzzle-adventure game</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Won <strong class="text-yellow-300">National Game Development Championship India 2015</strong></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5">▸</span>Selected as finalist for <strong class="text-yellow-300">Indie Prize USA 2016</strong> at Casual Connect</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">Game Design</span>
+                <span class="flex items-center gap-1 text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 px-2.5 py-1 rounded-full">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  NGDC 2015 Winner
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PROJECTS
+    ═══════════════════════════════════════ -->
+    <section id="projects" class="py-24 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-12 text-center reveal">
+          Featured <span class="gradient-text">Projects</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- RummyCircle -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center text-lg">🃏</div>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">RummyCircle</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">India's leading rummy platform serving millions of active users. Led mobile engineering across Unity and React Native.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">React Native</span><span class="tech-chip">C#</span>
+            </div>
+          </div>
+
+          <!-- Atlas Mission -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-lg">🌍</div>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">Atlas Mission</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">Immersive educational platform for children. Contributed core game mechanics, tooling, and content pipeline architecture.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">C#</span>
+            </div>
+          </div>
+
+          <!-- The Light Inside Us -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-yellow-500/30 hover:border-yellow-500/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-yellow-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center text-lg">💡</div>
+              <span class="flex items-center gap-1 text-xs bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 px-2 py-1 rounded-full font-medium">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Award
+              </span>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">The Light Inside Us</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">Narrative puzzle-adventure game. Won NGDC India 2015; selected as Indie Prize USA 2016 finalist at Casual Connect.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">C#</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-xs text-yellow-300 font-medium">🏆 NGDC India 2015</span>
+              <span class="text-xs text-yellow-300 font-medium ml-2">🏆 Indie Prize USA 2016</span>
+            </div>
+          </div>
+
+          <!-- Senna and the Forest -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-sky-500/30 hover:border-sky-500/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-lg">🌲</div>
+              <span class="flex items-center gap-1 text-xs bg-sky-500/15 border border-sky-500/40 text-sky-300 px-2 py-1 rounded-full font-medium">
+                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                Featured
+              </span>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">Senna and the Forest</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">A charming puzzle-adventure featuring a child's journey through an enchanted forest. Featured by Apple as "Games We Love" on the UK iOS App Store.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">iOS</span>
+            </div>
+            <p class="mt-3 text-xs text-sky-300 font-medium">⭐ UK iOS "Games We Love" — Sept 2020</p>
+          </div>
+
+          <!-- Kili's Treasure / Timpu's Treasure -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center text-lg">💎</div>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">Kili's &amp; Timpu's Treasure</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">Two delightful kids puzzle games designed for curiosity and exploration, available on both PC and mobile platforms.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">PC</span><span class="tech-chip">Mobile</span>
+            </div>
+          </div>
+
+          <!-- Nine Lives -->
+          <div class="project-card bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 reveal flex flex-col">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center text-lg">🐱</div>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-100 mb-2">Nine Lives</h3>
+            <p class="text-slate-400 text-sm leading-relaxed flex-grow">A whimsical kids puzzle game following a curious cat through nine challenging levels of creative problem-solving.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="tech-chip">Unity</span><span class="tech-chip">C#</span><span class="tech-chip">PC</span><span class="tech-chip">Mobile</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SKILLS
+    ═══════════════════════════════════════ -->
+    <section id="skills" class="py-24 px-4 bg-slate-900/40">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-12 text-center reveal">
+          Skills &amp; <span class="gradient-text">Technologies</span>
+        </h2>
+
+        <div class="space-y-8">
+          <!-- Languages & Frameworks -->
+          <div class="reveal">
+            <h3 class="font-heading font-semibold text-slate-300 text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+              <span class="w-5 h-0.5 bg-accent rounded-full inline-block"></span>
+              Languages &amp; Frameworks
+            </h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip">Unity</span>
+              <span class="skill-chip">C#</span>
+              <span class="skill-chip">React</span>
+              <span class="skill-chip">React Native</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">GLSL / HLSL</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Kotlin</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">PHP</span>
+            </div>
+          </div>
+
+          <!-- Data & Tools -->
+          <div class="reveal">
+            <h3 class="font-heading font-semibold text-slate-300 text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+              <span class="w-5 h-0.5 bg-accent-sky rounded-full inline-block"></span>
+              Data &amp; Tools
+            </h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip-sky">Python</span>
+              <span class="skill-chip-sky">SQL</span>
+              <span class="skill-chip-sky">Tableau</span>
+              <span class="skill-chip-sky">Machine Learning</span>
+            </div>
+          </div>
+
+          <!-- Platforms -->
+          <div class="reveal">
+            <h3 class="font-heading font-semibold text-slate-300 text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+              <span class="w-5 h-0.5 bg-slate-500 rounded-full inline-block"></span>
+              Platforms &amp; Domains
+            </h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip-muted">iOS</span>
+              <span class="skill-chip-muted">Android</span>
+              <span class="skill-chip-muted">PC / Desktop</span>
+              <span class="skill-chip-muted">Game Development</span>
+              <span class="skill-chip-muted">Mobile Apps</span>
+              <span class="skill-chip-muted">Education Tech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════════ -->
+    <section id="contact" class="py-24 px-4">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-4 reveal">
+          Get in <span class="gradient-text">Touch</span>
+        </h2>
+        <p class="text-slate-400 text-base mb-12 reveal">
+          Whether you want to collaborate on a game, discuss an engineering challenge, or just say hello — my inbox is open.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal">
+
+          <!-- Email -->
+          <a href="mailto:siddharth.sivaraman10@gmail.com"
+             class="contact-card group flex flex-col items-center gap-3 bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-accent/20 group-hover:bg-accent/30 flex items-center justify-center transition-colors">
+              <svg class="w-6 h-6 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-slate-200 text-sm">Email</p>
+              <p class="text-slate-500 text-xs mt-0.5">siddharth.sivaraman10</p>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <!-- TODO: add GitHub URL -->
+          <a href="https://github.com/slarti88"
+             class="contact-card group flex flex-col items-center gap-3 bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-accent/20 group-hover:bg-accent/30 flex items-center justify-center transition-colors">
+              <svg class="w-6 h-6 text-accent-light" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-slate-200 text-sm">GitHub</p>
+              <p class="text-slate-500 text-xs mt-0.5">View my code</p>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <!-- TODO: add LinkedIn URL -->
+          <a href="https://www.linkedin.com/in/siddharth-sivaraman-6b18b215/"
+             class="contact-card group flex flex-col items-center gap-3 bg-navy-card rounded-2xl p-6 border border-navy-border/50 hover:border-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-accent/20 group-hover:bg-accent/30 flex items-center justify-center transition-colors">
+              <svg class="w-6 h-6 text-accent-light" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-slate-200 text-sm">LinkedIn</p>
+              <p class="text-slate-500 text-xs mt-0.5">Connect with me</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="py-8 px-4 border-t border-navy-border/40 text-center">
+    <p class="text-slate-500 text-sm">© 2025 Siddharth Sivaraman. Built with ♥ and vanilla JS.</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       SHARED STYLES (Tailwind @apply workaround using inline style block)
+       Using class definitions via inline styles isn't possible with CDN Tailwind,
+       so tech-chip and skill-chip classes are implemented with a real <style> block.
+  ═══════════════════════════════════════ -->
+  <style>
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      background-color: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      background-color: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #818cf8;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      background-color: rgba(99, 102, 241, 0.25);
+      border-color: rgba(99, 102, 241, 0.6);
+      color: #c7d2fe;
+    }
+
+    .skill-chip-sky {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      background-color: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      cursor: default;
+    }
+    .skill-chip-sky:hover {
+      background-color: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #7dd3fc;
+    }
+
+    .skill-chip-muted {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      background-color: rgba(100, 116, 139, 0.15);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      color: #94a3b8;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      cursor: default;
+    }
+    .skill-chip-muted:hover {
+      background-color: rgba(100, 116, 139, 0.3);
+      border-color: rgba(100, 116, 139, 0.5);
+      color: #cbd5e1;
+    }
+  </style>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    // ── 1. Mobile menu toggle ──────────────────────────────────────────────
+    const menuBtn   = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen  = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // ── 2. Active nav link on scroll (IntersectionObserver) ───────────────
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('a.nav-link:not(.mobile-nav-link)');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(sec => navObserver.observe(sec));
+
+    // ── 3. Smooth scroll for anchor links ─────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── 4. Scroll-reveal animation (IntersectionObserver) ─────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger children that are .reveal inside a grid/flex container
+          entry.target.style.transitionDelay = '0ms';
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Stagger project cards and timeline entries by a small delay
+    document.querySelectorAll('.project-card.reveal, .reveal + .reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i * 80) + 'ms';
+    });
+  </script>
+
+</body>
+</html>
