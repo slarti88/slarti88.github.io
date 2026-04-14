@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unity Developer · Siddharth Sivaraman</title>
+  <meta name="description" content="Unity game developer with 10+ years shipping titles across iOS, Android, and PC. Apple-featured indie games, multiplayer platforms, and educational apps.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            navy: { DEFAULT: '#0f172a', card: '#1e293b', border: '#334155' },
+            accent: { DEFAULT: '#6366f1', light: '#818cf8', sky: '#38bdf8' },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0f172a; color: #cbd5e1; }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #38bdf8, #818cf8, #6366f1);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tech-chip {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      background: rgba(99,102,241,0.1);
+      color: #818cf8;
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+
+    .skill-chip {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      background: rgba(99,102,241,0.1);
+      color: #818cf8;
+      border: 1px solid rgba(99,102,241,0.2);
+      transition: background 0.2s;
+    }
+    .skill-chip:hover { background: rgba(99,102,241,0.2); }
+
+    .skill-chip-sky {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      background: rgba(56,189,248,0.1);
+      color: #38bdf8;
+      border: 1px solid rgba(56,189,248,0.2);
+      transition: background 0.2s;
+    }
+    .skill-chip-sky:hover { background: rgba(56,189,248,0.2); }
+
+    .skill-chip-muted {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      background: rgba(51,65,85,0.5);
+      color: #cbd5e1;
+      border: 1px solid rgba(51,65,85,0.5);
+      transition: background 0.2s;
+    }
+    .skill-chip-muted:hover { background: rgba(51,65,85,0.9); }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #1e293b;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .game-card {
+      border-radius: 1rem;
+      transition: border-color 0.2s;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/80 backdrop-blur-md border-b border-navy-border/40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="../" class="flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back to Portfolio
+      </a>
+      <span class="font-heading font-bold text-slate-100 text-sm sm:text-base">
+        Siddharth <span class="text-accent-light">· Unity</span>
+      </span>
+      <a href="mailto:siddharth.sivaraman10@gmail.com"
+         class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent/90 text-white text-sm font-medium rounded-lg transition-colors">
+        Get In Touch
+      </a>
+    </div>
+  </header>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────────────────── -->
+  <section class="min-h-screen flex items-center pt-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent-light text-sm font-medium mb-8 reveal">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse inline-block"></span>
+        Unity Developer · Game Engineer
+      </div>
+
+      <h1 class="font-heading font-bold text-5xl sm:text-6xl lg:text-7xl text-slate-100 leading-tight mb-6 reveal">
+        Building games that<br><span class="gradient-text">players remember</span>
+      </h1>
+
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-12 reveal">
+        10+ years shipping Unity titles across iOS, Android, and PC. From Apple-featured indie games to large-scale multiplayer platforms — I build polished, engaging experiences end-to-end.
+      </p>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12 reveal">
+        <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50">
+          <div class="font-heading font-bold text-3xl text-accent-light mb-1">10+</div>
+          <div class="text-xs text-slate-400">Years in Unity</div>
+        </div>
+        <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50">
+          <div class="font-heading font-bold text-3xl text-accent-light mb-1">6+</div>
+          <div class="text-xs text-slate-400">Shipped Titles</div>
+        </div>
+        <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50">
+          <div class="font-heading font-bold text-3xl text-accent-light mb-1">M+</div>
+          <div class="text-xs text-slate-400">Users Reached</div>
+        </div>
+        <div class="bg-navy-card rounded-xl p-4 border border-navy-border/50">
+          <div class="font-heading font-bold text-3xl text-accent-light mb-1">3</div>
+          <div class="text-xs text-slate-400">Platforms</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+        <a href="#titles" class="px-6 py-3 bg-accent hover:bg-accent/90 text-white font-medium rounded-lg transition-colors">
+          See My Work
+        </a>
+        <a href="../" class="px-6 py-3 bg-navy-card hover:bg-slate-700 text-slate-300 font-medium rounded-lg border border-navy-border transition-colors">
+          Full Portfolio
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Indie Titles ───────────────────────────────────────────────────── -->
+  <section id="titles" class="py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-20 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-xs font-medium mb-4">
+          ★ Apple Featured · Solo Dev · 2020
+        </div>
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-4">
+          Indie <span class="gradient-text">Shipped Titles</span>
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          Four games independently designed, developed, and shipped to iOS and Android — all within a single year.
+        </p>
+      </div>
+
+      <!-- ── Game 1: The Light Inside Us ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-24 reveal">
+        <div class="video-wrapper border border-navy-border/50">
+          <iframe
+            src="https://www.youtube.com/embed/8eUfZv-8l9I"
+            title="The Light Inside Us — gameplay trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">Apple Featured</span>
+            <span class="text-xs text-slate-500">2020 · Solo Dev · iOS & Android</span>
+          </div>
+          <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-100">The Light Inside Us</h3>
+          <p class="text-slate-400 leading-relaxed">
+            An atmospheric isometric shooter where light is both weapon and resource. Defeat enemies to collect particles of light that power your arsenal, then fight through 50 escalating levels packed with inventive light-based mechanics and increasingly formidable enemy types.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> 50 hand-crafted levels with progressive difficulty and varied weapon types</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Custom resource-loop mechanic: light collected = ammunition for your next fight</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Solo-developed top to bottom — design, engineering, art direction, and ship</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Isometric Camera</span>
+            <span class="tech-chip">Particle Systems</span>
+            <span class="tech-chip">iOS</span>
+            <span class="tech-chip">Android</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Game 2: Senna and the Forest ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-24 reveal">
+        <div class="order-2 lg:order-1 space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-slate-500">2020 · Solo Dev · iOS & Android</span>
+          </div>
+          <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-100">Senna and the Forest</h3>
+          <p class="text-slate-400 leading-relaxed">
+            A meditative logic-puzzle game set in an enchanted forest. Unravel the identities and backstories of sentient trees through conversation, clue-gathering, and deduction — a game that rewards patient thinking and careful reading over reflex.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Logic-first puzzle design with no hand-holding — players reason from real clues</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Custom dialogue and clue-tracking systems built from scratch in Unity</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Rich narrative woven through interactive NPC conversations across a living world</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Dialogue Systems</span>
+            <span class="tech-chip">Narrative Design</span>
+            <span class="tech-chip">iOS</span>
+            <span class="tech-chip">Android</span>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 video-wrapper border border-navy-border/50">
+          <iframe
+            src="https://www.youtube.com/embed/EcmALsTMSvE"
+            title="Senna and the Forest — gameplay trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- ── Game 3: Kili's Treasure ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-24 reveal">
+        <div class="video-wrapper border border-navy-border/50">
+          <iframe
+            src="https://www.youtube.com/embed/9V02acXgnQc"
+            title="Kili's Treasure — gameplay trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-slate-500">2020 · Solo Dev · iOS & Android</span>
+          </div>
+          <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-100">Kili's Treasure</h3>
+          <p class="text-slate-400 leading-relaxed">
+            A charming hidden-object adventure designed for young players. Explore every corner of Kili's house, interacting with the environment to uncover the treasure her mother has hidden — a game that prizes curiosity and environmental discovery above all else.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Deep environmental interactivity — almost every object in the scene responds</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Designed for young audiences — accessible UX with a gentle difficulty curve</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Hand-crafted scenes with layered interactive elements hidden throughout</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Point & Click</span>
+            <span class="tech-chip">Interactive Environments</span>
+            <span class="tech-chip">iOS</span>
+            <span class="tech-chip">Android</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Game 4: Timpu's Treasure ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center reveal">
+        <div class="order-2 lg:order-1 space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-slate-500">2020 · Solo Dev · iOS & Android</span>
+          </div>
+          <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-100">Timpu's Treasure</h3>
+          <p class="text-slate-400 leading-relaxed">
+            A rich point-and-click adventure set across a vibrant town. Players piece together a treasure hunt by talking to inhabitants, examining objects, and building an understanding of the town's lore — every conversation and clue matters.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Multi-layered treasure hunt requiring cross-scene deduction and NPC dialogue</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Persistent NPC state tracks player progress and unlocks new dialogue branches</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Original world-building, puzzle design, dialogue, and art direction — all solo</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Point & Click</span>
+            <span class="tech-chip">Narrative Design</span>
+            <span class="tech-chip">iOS</span>
+            <span class="tech-chip">Android</span>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 video-wrapper border border-navy-border/50">
+          <iframe
+            src="https://www.youtube.com/embed/XH28yx5N_b0"
+            title="Timpu's Treasure — gameplay trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Professional Work ─────────────────────────────────────────────── -->
+  <section id="professional" class="py-24 px-4 bg-navy-card/20 border-y border-navy-border/40">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-sky/10 border border-accent-sky/20 text-accent-sky text-xs font-medium mb-4">
+          Senior Engineering Roles
+        </div>
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-4">
+          Professional <span class="gradient-text">Work</span>
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          Unity engineering at scale — from real-money gaming platforms to educational apps used by thousands of children.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- RummyCircle -->
+        <div class="bg-navy-card rounded-2xl p-8 border border-accent-sky/20 hover:border-accent-sky/40 transition-colors reveal">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="text-xs font-medium text-accent-sky mb-2">Play Games 24x7 · Feb 2023 – May 2025</div>
+              <h3 class="font-heading font-bold text-xl text-slate-100">RummyCircle</h3>
+              <div class="text-sm text-slate-400 mt-1">SDE-3 · Mobile Engineering Lead</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-accent-sky/10 border border-accent-sky/20 flex items-center justify-center text-xl shrink-0">🃏</div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Led mobile engineering on one of India's largest real-money rummy platforms. Architected a server-driven UI system that dynamically composes the game interface within Unity at runtime — enabling rapid feature rollout without client-side releases.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400 mb-6">
+            <li class="flex items-start gap-2"><span class="text-accent-sky mt-0.5 shrink-0">▸</span> Designed and shipped a server-driven UI framework for dynamic layout composition in Unity</li>
+            <li class="flex items-start gap-2"><span class="text-accent-sky mt-0.5 shrink-0">▸</span> Led a cross-functional mobile team across Unity and Android Native stacks</li>
+            <li class="flex items-start gap-2"><span class="text-accent-sky mt-0.5 shrink-0">▸</span> Maintained stability and performance at millions of concurrent users</li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Server-Driven UI</span>
+            <span class="tech-chip">Android Native</span>
+            <span class="tech-chip">Real-Money Gaming</span>
+          </div>
+        </div>
+
+        <!-- Atlas Mission -->
+        <div class="bg-navy-card rounded-2xl p-8 border border-accent/20 hover:border-accent/40 transition-colors reveal">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="text-xs font-medium text-accent-light mb-2">Learning Yogi · Jan 2021 – Jan 2023</div>
+              <h3 class="font-heading font-bold text-xl text-slate-100">Atlas Mission</h3>
+              <div class="text-sm text-slate-400 mt-1">Senior Unity Developer</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-xl shrink-0">🚀</div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Built a 2D educational platform in Unity for young learners, featuring dozens of mini-games spanning math, vocabulary, and conceptual thinking. Architected the mini-game framework that underpins the entire interactive experience.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400 mb-6">
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Designed a modular mini-game architecture supporting a large variety of distinct game types</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Optimised for performance on low-spec devices used in schools and homes</li>
+            <li class="flex items-start gap-2"><span class="text-accent-light mt-0.5 shrink-0">▸</span> Collaborated closely with curriculum designers to translate learning goals into gameplay</li>
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-chip">Unity</span>
+            <span class="tech-chip">C#</span>
+            <span class="tech-chip">Mini-game Framework</span>
+            <span class="tech-chip">EdTech</span>
+            <span class="tech-chip">iOS</span>
+            <span class="tech-chip">Android</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Unity Skills ────────────────────────────────────────────────────── -->
+  <section id="skills" class="py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-4">
+          Unity <span class="gradient-text">Expertise</span>
+        </h2>
+        <p class="text-slate-400">The toolbox behind everything above</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="reveal">
+          <div class="text-xs font-semibold text-accent-light uppercase tracking-widest mb-5">Core Engine</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-chip">Unity Engine</span>
+            <span class="skill-chip">C#</span>
+            <span class="skill-chip">HLSL / GLSL</span>
+            <span class="skill-chip">Physics Systems</span>
+            <span class="skill-chip">Particle Systems</span>
+            <span class="skill-chip">Animator</span>
+            <span class="skill-chip">Coroutines</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="text-xs font-semibold text-accent-sky uppercase tracking-widest mb-5">Architecture</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-chip-sky">Game State Management</span>
+            <span class="skill-chip-sky">Server-Driven UI</span>
+            <span class="skill-chip-sky">Mini-game Frameworks</span>
+            <span class="skill-chip-sky">Modular Design</span>
+            <span class="skill-chip-sky">Addressables</span>
+            <span class="skill-chip-sky">AssetBundles</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-5">Platforms & Tools</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-chip-muted">iOS</span>
+            <span class="skill-chip-muted">Android</span>
+            <span class="skill-chip-muted">PC / Desktop</span>
+            <span class="skill-chip-muted">Unity Analytics</span>
+            <span class="skill-chip-muted">IAP Integration</span>
+            <span class="skill-chip-muted">Kotlin / Java Interop</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CTA ─────────────────────────────────────────────────────────────── -->
+  <section class="py-24 px-4 border-t border-navy-border/40">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-100 mb-4">
+        Let's build something <span class="gradient-text">great</span>
+      </h2>
+      <p class="text-slate-400 mb-10">
+        Looking for a Unity developer with a proven track record of shipping? I'd love to hear about your project.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="mailto:siddharth.sivaraman10@gmail.com"
+           class="px-8 py-4 bg-accent hover:bg-accent/90 text-white font-semibold rounded-xl transition-colors">
+          Get In Touch
+        </a>
+        <a href="../"
+           class="px-8 py-4 bg-navy-card hover:bg-slate-700 text-slate-300 font-semibold rounded-xl border border-navy-border transition-colors">
+          View Full Portfolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 text-center text-sm text-slate-600">
+    Siddharth Sivaraman · Unity Developer
+  </footer>
+
+  <script>
+    // Scroll-triggered reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Trigger hero reveals immediately
+    document.querySelectorAll('section:first-of-type .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+    });
+  </script>
+
+</body>
+</html>
